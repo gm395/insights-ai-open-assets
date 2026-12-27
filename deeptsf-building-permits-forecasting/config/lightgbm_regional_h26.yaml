@@ -1,0 +1,83 @@
+# Copyright 2026 INSIGHTSAI A.E.
+# Licensed under the Apache License, Version 2.0. See the LICENSE file.
+#
+# DeepTSF run configuration: LightGBM trained on all regional series together,
+# weekly data, horizon of 26 weeks (six months).
+# Launch it from the Dagster launchpad of a DeepTSF installation, job deeptsf_dagster_job.
+# Upload the file made by prepare_series.py first (multiple series, long format).
+
+resources:
+  config:
+    config:
+      experiment_name: tee_regional_h26
+      parent_run_name: None
+      trial_name: Default
+
+      # Data
+      from_database: false
+      series_csv: dataset-storage/tee_regional.csv
+      series_uri: None
+      multiple: true
+      format: long
+      resolution: 7d
+      year_range: None
+      resampling_agg_method: averaging
+
+      # Split: training to 2023-04-03, validation to 2024-10-14, then a two-year hold-out
+      cut_date_val: '20230403'
+      cut_date_test: '20241014'
+      test_end_date: '20261012'
+
+      # Model
+      darts_model: LightGBM
+      hyperparams_entrypoint:
+        lags: 52
+        output_chunk_length: 26
+        random_state: 42
+      scale: true
+      scale_covs: true
+
+      # Back-test: consecutive windows of 26 weeks, no refit
+      forecast_horizon: 26
+      stride: -1
+      retrain: false
+      evaluate_all_ts: true
+      eval_series: None
+      eval_method: ts_ID
+      m_mase: 26
+      num_samples: 1
+
+      # No covariates and no tuning
+      time_covs: false
+      past_covs_csv: None
+      past_covs_uri: None
+      future_covs_csv: None
+      future_covs_uri: None
+      opt_test: false
+      grid_search: false
+      n_trials: 20
+      loss_function: smape
+
+      # No outlier removal; other values are DeepTSF defaults
+      rmv_outliers: false
+      imputation_method: linear
+      min_non_nan_interval: 24
+      max_thr: -1
+      order: 1
+      a: 0.3
+      std_dev: 4.5
+      wncutoff: 0.000694
+      ycutoff: 3
+      ydcutoff: 30
+      analyze_with_shap: false
+      shap_data_size: 100
+      shap_input_length: -1
+      convert_to_local_tz: false
+      country: PT
+      database_name: rdn_load_data
+      device: gpu
+      ignore_previous_runs: true
+      num_workers: 4
+      pv_ensemble: false
+      tenant: None
+      ts_used_id: None

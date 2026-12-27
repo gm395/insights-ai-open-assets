@@ -1,0 +1,15 @@
+table,field,type,description
+decisions,issue_date,date,Date on which the decision was issued. Sets the week of the decision.
+decisions,decision_type,text (Greek),Type of decision. Sets the series: OA or EEDMK.
+decisions,request_type,text (Greek),Type of the application that led to the decision.
+decisions,request_number,text,Number of the application. One application can have several decisions.
+decisions,decision_number,text,Number of the decision. Unique together with request_number.
+decisions,postal_code,text,Postal code of the project. The first two digits give the region.
+decisions,municipality,text (Greek),Municipality of the project.
+decisions,municipal_unit,text (Greek),Municipal unit of the project.
+decisions,valid_until,date,"End of validity of the decision, where stated."
+weekly_series,Index,integer,"Row number, starting from 0."
+weekly_series,Datetime,date (YYYY-MM-DD),Monday on which the week starts.
+weekly_series,ID,text,"Series code: OA or EEDMK, an underscore, and the region (10 to 89) or REST."
+weekly_series,Timeseries ID,text,Same as ID. Required by the multiple-series format of DeepTSF.
+weekly_series,Value,integer,Number of decisions issued in the week. 0 when there were none.
